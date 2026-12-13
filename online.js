@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const token = sessionStorage.token || (sessionStorage.token = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
 const socket = io('https://shahmaty-online.onrender.com', { auth: cb => cb({ token, profile: localStorage.profile, name: localStorage.nick }) });
-socket.on('profile', p => (localStorage.profile = p));
+socket.on('profile', p => { localStorage.profile = p; window.TP?.draw(); });
 const G = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
 let me = 'w', room = location.hash.slice(1), state, sel = null, flip = false, received = 0;
 socket.on('connect', () => room && socket.emit('join', room));
@@ -56,5 +56,5 @@ $('flip').onclick = () => { flip = !flip; render(); };
 $('copy').onclick = () => navigator.clipboard?.writeText(location.href);
 $('msg').onkeydown = e => { if (e.key === 'Enter') { socket.emit('chat', e.target.value); e.target.value = ''; } };
 $('nick').value = localStorage.nick || '';
-$('nick').onchange = () => { localStorage.nick = $('nick').value.trim(); socket.disconnect().connect(); };
+$('nick').onchange = () => { localStorage.nick = $('nick').value.trim(); window.TP?.draw(); socket.disconnect().connect(); };
 $('enter').onclick = () => { const c = $('code').value.trim(); if (/^\d{6}$/.test(c)) socket.emit('join', c); else $('status').textContent = 'Введите 6 цифр'; };

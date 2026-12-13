@@ -72,7 +72,7 @@ button.big:active{box-shadow:0 1px 0 #45753c}
 h1,#tm{color:#fff}
 .cd{position:absolute;font:700 2.6cqw/1 system-ui,sans-serif;color:#333;text-shadow:none;pointer-events:none}.cr{top:3%;left:5%}.cf{bottom:3%;right:6%}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#262421">
-</head><body><header id="top"><b>♟︎</b>Tchees</header>
+</head><body><header id="top"><b>♟︎</b>Tchees</header><script src="profile.js"></script>
 <main id="menu">
 <button class="big" id="stb">⚙︎ Настройки</button>
 <div id="set" hidden>
@@ -294,7 +294,7 @@ function status(){
 let left=0,ac=null,wins=0,losses=0,counted=false;
 function beep(f){if(!ac||!$('snd').checked)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.13)}
 function clock(){$('tm').textContent=+$('tl').value?'⏱\uFE0E '+Math.max(0,Math.ceil(left)):''}
-function tally(){if(counted||!over)return;if(over.includes('Вы победили'))wins++;else if(over.includes('бот'))losses++;else return;counted=true}
+function tally(){if(counted||!over)return;if(over.includes('Вы победили'))wins++;else if(over.includes('бот'))losses++;counted=true;window.TP&&TP.bot(over.includes('Вы победили')?'bw':over.includes('бот')?'bl':'bd')}
 setInterval(()=>{if($('game').hidden||over||busy||side!==me||!+$('tl').value)return;left-=.25;clock();if(left<=0){over='Время вышло. Победил бот';sel=null;$('pr').innerHTML='';tally();draw()}},250);
 function apply(k){const cap=B[k[1]];play(k);moves.push(k);sel=null;left=+$('tl').value;clock();over=status();beep(over?880:cap?220:440);tally();draw();bot()}
 function bot(){
@@ -330,7 +330,7 @@ function click(s){
 }
 function restart(list){
  job++;if(worker)worker.terminate();worker=mkWorker();busy=false;sel=null;$('pr').innerHTML='';$('info').textContent='';
- counted=false;left=+$('tl').value;clock();moves=list;reset();moves.forEach(play);over=status();draw();bot();
+ counted=counted&&list.length>0;left=+$('tl').value;clock();moves=list;reset();moves.forEach(play);over=status();draw();bot();
 }
 function show(g){$('game').hidden=!g;$('menu').hidden=g;$('co').hidden=!moves.length||!!over;$('score').textContent='Победы: '+wins+', поражения: '+losses}
 function start(){me=Math.random()<.5?1:-1;$('who').textContent=me>0?'Вы белые':'Вы чёрные';show(true);restart([])}
