@@ -18,7 +18,7 @@
     if (note) box.append(el('p', '', note));
     if (invite) box.append(row(`${invite.name} зовёт играть`, ['Принять', () => (location.href = 'online.html#' + invite.room)], ['Нет', () => { invite = null; draw(); }]));
     for (const a of asks) box.append(row(`Заявка: ${a.name}`, ['Добавить', () => { socket.emit('friend-accept', a.id); save(a.id, a.name); asks = asks.filter(x => x !== a); draw(); }], ['Нет', () => { asks = asks.filter(x => x !== a); draw(); }]));
-    for (const f of get()) box.append(row(`${online.includes(f.id) ? '🟢' : '⚪'} ${f.name}`, ['Позвать', () => socket?.emit('invite', f.id, room => { if (room) location.href = 'online.html#' + room; else { note = 'Друг сейчас не в сети'; draw(); } })]));
+    for (const f of get()) box.append(row((p => `${p ? '🟢' : '⚪'} ${['♞', '🦁', '🐯', '🐺', '🦊', '🐼', '🐸', '🦅', '🐲', '👑'][p?.av || 0]} ${p?.name || f.name}${p ? ' · ⭐ ' + p.r : ''}`)(online.find(p => p.id === f.id)), ['Позвать', () => socket?.emit('invite', f.id, room => { if (room) location.href = 'online.html#' + room; else { note = 'Друг сейчас не в сети'; draw(); } })]));
     const add = row('', ['Отправить заявку', () => { socket?.emit('friend-request', input.value.trim(), ok => { note = ok ? 'Заявка отправлена' : 'Игрок не в сети или ID неверный'; draw(); }); }]);
     add.firstChild.replaceWith(input); box.append(add);
   }
@@ -26,7 +26,7 @@
   const script = el('script'); script.src = S + '/socket.io/socket.io.js';
   script.onload = () => {
     let token = sessionStorage.token || (sessionStorage.token = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
-    socket = io(S, { auth: cb => cb({ token, profile: localStorage.profile, name: localStorage.nick }) });
+    socket = window.FS = io(S, { auth: cb => cb({ token, profile: localStorage.profile, name: localStorage.nick, av: localStorage.av }) });
     socket.on('connect', () => { note = ''; draw(); ping(); });
     socket.on('profile', p => { localStorage.profile = p; window.TP?.draw(); draw(); });
     socket.on('friend-request', a => { asks = [...asks.filter(x => x.id !== a.id), a]; draw(); });

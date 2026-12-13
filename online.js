@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const token = sessionStorage.token || (sessionStorage.token = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
-const socket = io('https://shahmaty-online.onrender.com', { auth: cb => cb({ token, profile: localStorage.profile, name: localStorage.nick }) });
+const socket = io('https://shahmaty-online.onrender.com', { auth: cb => cb({ token, profile: localStorage.profile, name: localStorage.nick, av: localStorage.av }) });
 socket.on('profile', p => { localStorage.profile = p; window.TP?.draw(); });
 const G = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
 let me = 'w', room = location.hash.slice(1), state, sel = null, flip = false, received = 0;
@@ -36,7 +36,7 @@ function render() {
 function clocks() {
   for (const [id, c] of [['bottom', bottom()], ['top', bottom() === 'w' ? 'b' : 'w']]) {
     const run = state.full && !state.result && state.turn === c ? Date.now() - received : 0;
-    $(id).textContent = `${state.players[c] ? state.players[c].name + ' (' + state.players[c].r + ')' : 'Ждём'}${c === me ? ' — вы' : ''}  ${time(Math.max(0, state.clock[c] - run))}`;
+    $(id).textContent = `${state.players[c] ? ['♞', '🦁', '🐯', '🐺', '🦊', '🐼', '🐸', '🦅', '🐲', '👑'][state.players[c].av || 0] + ' ' + state.players[c].name + ' (' + state.players[c].r + ')' : 'Ждём'}${c === me ? ' — вы' : ''}  ${time(Math.max(0, state.clock[c] - run))}`;
   }
 }
 setInterval(() => state && clocks(), 250);
@@ -51,7 +51,13 @@ function click(to, own) {
   render();
 }
 for (const id of ['quick', 'create', 'draw', 'rematch']) $(id).onclick = () => socket.emit(id);
-$('resign').onclick = () => confirm('Сдать партию?') && socket.emit('resign');
+let sure;
+$('resign').onclick = () => {
+  const b = $('resign');
+  const calm = () => { clearTimeout(sure); sure = null; b.textContent = 'Сдаться'; b.style.background = ''; };
+  if (sure) { calm(); return socket.emit('resign'); }
+  b.textContent = 'Точно сдаться?'; b.style.background = '#d9534f'; sure = setTimeout(calm, 3000);
+};
 $('flip').onclick = () => { flip = !flip; render(); };
 $('copy').onclick = () => navigator.clipboard?.writeText(location.href);
 $('msg').onkeydown = e => { if (e.key === 'Enter') { socket.emit('chat', e.target.value); e.target.value = ''; } };
