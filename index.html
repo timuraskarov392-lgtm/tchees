@@ -71,37 +71,20 @@ button.big:active{box-shadow:0 1px 0 #45753c}
 .c>*,#pr button{border:0;border-radius:10px;box-shadow:0 4px 0 #24221f}
 h1,#tm{color:#fff}
 .cd{position:absolute;font:700 2.6cqw/1 system-ui,sans-serif;color:#333;text-shadow:none;pointer-events:none}.cr{top:3%;left:5%}.cf{bottom:3%;right:6%}
-#score{display:none}
-#top span{flex:1;text-align:center}#top button{background:none;border:0;color:#fff;font-size:26px;width:44px;height:44px}#top #av{background:#81b64c;border-radius:50%}
-#pf{display:none}body.pf #pf{display:block}
-#menu{padding-bottom:90px}.pl{font:700 34px 'Golos Text',system-ui;margin:6px}
-.sec{font-size:13px;letter-spacing:3px;opacity:.65;margin:16px 0 8px}
-#rt{display:flex;justify-content:space-around;background:#262421;border-radius:14px;padding:10px}#rt b{display:block;font-size:18px}
-.md{display:flex;gap:8px}.md button,nav button{flex:1;font:600 14px 'Golos Text',system-ui;color:#fff;background:#45423e;border:2px solid transparent;border-radius:12px;padding:14px 4px;line-height:1.8}
-.md .on{border-color:#81b64c;background:#262421}
-#tmb{background:#45423e;border-radius:12px;padding:12px}#tmb select{width:100%;font:inherit;background:none;color:#fff;border:0}#tmb option{background:#45423e}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#262421;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}nav button{background:none;border:0;padding:6px;opacity:.55}nav .on{opacity:1}
-#pf{display:none!important}body:not([data-v=""]):not(:not([data-v])) #pf{display:block!important}body[data-v=shop] #menu,body[data-v=profile] #menu,body[data-v=shop] #game,body[data-v=profile] #game{display:none!important}
-#menu.sets>:not(#set){display:none!important}body:has(#game:not([hidden])):is(:not([data-v]),[data-v=""]) nav{display:none}
-nav button.on{color:#81b64c;background:#81b64c22;border-radius:12px;box-shadow:inset 0 3px 0 #81b64c}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#262421">
-</head><body><header id="top"><button id="stb" aria-label="Настройки">☰</button><span><b>♟︎</b> Tchees</span><button id="av" aria-label="Профиль">♞︎</button></header><script src="profile.js?v=3"></script>
+</head><body><header id="top"><b>♟︎</b>Tchees</header><script src="profile.js"></script>
 <main id="menu">
+<button class="big" id="stb">⚙︎ Настройки</button>
 <div id="set" hidden>
 <label>Сложность<select id="lv"><option value="0">Лёгкий</option><option value="1">Средний</option><option value="2" selected>Сильный</option><option value="3">Максимум</option></select></label>
 <label>Время на ход<select id="tl"><option value="0">Без лимита</option><option value="15">15 секунд</option><option value="30" selected>30 секунд</option><option value="60">1 минута</option><option value="180">3 минуты</option></select></label>
 <label>Звук ходов<input type="checkbox" id="snd" checked></label></div>
-<div class="pl">♟︎ Играть</div>
-<div class="sec">РЕЙТИНГ</div><div id="rt"></div>
-<div class="sec">ВЫБЕРИТЕ РЕЖИМ</div>
-<div class="md"><button class="on">🤖<br>С ботом</button><button>🎲<br>Случайный</button><button>👥<br>С другом</button></div>
-<div class="sec">ВРЕМЯ</div><div id="tmb"></div>
-<button class="big" id="go">Начать игру</button>
+<div id="pv" aria-hidden="true"></div>
+<h1>Играй в шахматы против умного бота</h1>
+<button class="big" id="go">Играть</button>
+<a class="big" style="display:block;box-sizing:border-box;margin:14px 0;padding:14px;border-radius:12px;background:#45423e;color:#fff;font-weight:700;font-size:20px;text-decoration:none" href="online.html">Играть с другом</a>
 <button class="big" id="co" hidden>Продолжить партию</button>
-<div id="score"></div><div id="pv" hidden></div>
-
-</main>
-<nav><button id="n1"><svg width="1.2em" height="1.2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.5 11h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><br>Магазин</button><button id="n2" class="on">♟︎<br>Играть</button><button id="n3">⚙︎<br>Настройки</button></nav>
+<div id="score"></div></main>
 <main id="game" hidden>
 <h1><span id="who"></span><span id="tm"></span></h1>
 <div id="st" aria-live="polite"></div>
@@ -363,16 +346,5 @@ $('un').onclick=()=>{
 };
 reset();for(let i=0;i<64;i++){const p=B[(i>>3)*16+(i&7)],c=document.createElement('i');c.className=((i>>3)+i)&1?'d':'';if(p){c.textContent=G[Math.abs(p)];c.classList.add(p>0?'w':'b')}$('pv').append(c)}
 show(false);
-const botGo=$('go').onclick;let mode=0;
-const tl=$('tl'),lab=tl.closest('label');$('tmb').append(tl);lab.remove();
-const fixed=document.createElement('div');fixed.textContent='⚡ 10 минут';fixed.hidden=true;$('tmb').append(fixed);
-document.querySelectorAll('.md button').forEach((b,i,all)=>b.onclick=()=>{mode=i;all.forEach(x=>x.classList.toggle('on',x===b));tl.hidden=i>0;fixed.hidden=!i});
-$('go').onclick=e=>{if(mode)return location.href='online.html'+(mode===1?'?quick':'');botGo(e)};
-function tab(t){const set=t==='set';$('game').hidden=true;$('menu').hidden=false;$('co').hidden=!moves.length||!!over;
- $('menu').classList.toggle('sets',set);$('set').hidden=!set;TP.view(t==='shop'||t==='profile'?t:'');
- ['shop','','set'].forEach((k,i)=>$('n'+(i+1)).classList.toggle('on',k===t))}
-$('n1').onclick=()=>tab('shop');$('n2').onclick=()=>tab('');$('n3').onclick=()=>tab('set');
-$('av').onclick=()=>tab('profile');$('stb').onclick=()=>tab('set');
-window.TP&&TP.draw();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
 </body></html>

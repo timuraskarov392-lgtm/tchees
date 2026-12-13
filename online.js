@@ -58,5 +58,3 @@ $('msg').onkeydown = e => { if (e.key === 'Enter') { socket.emit('chat', e.targe
 $('nick').value = localStorage.nick || '';
 $('nick').onchange = () => { localStorage.nick = $('nick').value.trim(); window.TP?.draw(); socket.disconnect().connect(); };
 $('enter').onclick = () => { const c = $('code').value.trim(); if (/^\d{6}$/.test(c)) socket.emit('join', c); else $('status').textContent = 'Введите 6 цифр'; };
-let auto = location.search === '?quick';
-socket.on('connect', () => { if (auto && !room) { auto = false; socket.emit('quick'); } });
