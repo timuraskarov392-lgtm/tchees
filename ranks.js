@@ -5,20 +5,20 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls || ''; if (text !== undefined) e.textContent = text; return e; };
   const badge = (i, big) => { const b = el('span', 'bg' + (big ? ' big' : ''), R[i][0]); b.style.background = `radial-gradient(circle at 30% 25%,#fff8,${R[i][3]} 45%,#1b1a18)`; b.style.borderColor = R[i][3]; return b; };
   document.head.append(el('style', '', `.bg{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid;font-size:22px;flex:none}.bg.big{width:96px;height:96px;font-size:48px}
-  .rk{background:linear-gradient(145deg,#302e2b,#1f1d1b);border-radius:14px;padding:14px;margin-top:12px;color:#fff;text-align:center}.bar{height:12px;border-radius:6px;background:#000a;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;transition:width .8s}
-  .md2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.md2 .off{filter:grayscale(1);opacity:.3}
+  .rk{background:linear-gradient(145deg,#302e2b,#1f1d1b);border-radius:14px;padding:14px;margin-top:12px;color:#fff;text-align:center}.bar{height:12px;border-radius:6px;background:#77736d;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;transition:width .8s}
+  .md2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.md2 .off{filter:grayscale(1);opacity:.6}body[data-v=profile] #pf,body[data-v=shop] #pf{margin-bottom:120px}
   .pop{position:fixed;inset:0;z-index:50;background:#000c;display:grid;place-items:center;padding:20px}.pop .rk{max-width:340px;width:100%;animation:up .6s cubic-bezier(.2,1.6,.4,1)}@keyframes up{from{transform:scale(.2) rotate(-20deg);opacity:0}}
   .pop button,.rk select{font:inherit;border:0;border-radius:10px;padding:10px 24px;background:#81b64c;color:#fff}`));
   function card(p, own) {
     const r = p.r || 1200, i = idx(r), next = R[i + 1], c = el('div', 'rk');
     const bar = el('div', 'bar'), fill = el('i');
-    fill.style.width = next ? (100 * (r - R[i][2]) / (next[2] - R[i][2])) + '%' : '100%'; fill.style.background = R[i][3]; bar.append(fill);
+    fill.style.width = next ? Math.max(3, 100 * (r - R[i][2]) / (next[2] - R[i][2])) + '%' : '100%'; fill.style.background = R[i][3]; bar.append(fill);
     c.append(badge(i, 1), el('h2', '', R[i][1]), el('div', '', `Рейтинг: ${r} ELO · ${R[i][2]}${next ? '–' + (next[2] - 1) : '+'}`), bar, el('div', '', next ? `До звания «${next[1]}»: ${next[2] - r} ELO` : 'Высшее звание'));
     if (own) {
       const h = p.h || [];
       c.append(el('h3', '', 'История рейтинга'), el('div', '', h.length ? h.join(' → ') : 'Пока нет рейтинговых партий'), el('h3', '', 'Медали'));
       const m = el('div', 'md2');
-      R.forEach((x, k) => { const b = badge(k); b.title = x[1]; if (!(((p.a || 0) | (1 << i)) & (1 << k))) b.classList.add('off'); m.append(b); });
+      R.forEach((x, k) => { const b = badge(k), w = el('div'); w.style.cssText = 'width:30%;font-size:12px'; if (!(((p.a || 0) | (1 << i)) & (1 << k))) b.classList.add('off'); w.append(b, el('div', '', x[1])); m.append(w); });
       c.append(m);
     }
     return c;
