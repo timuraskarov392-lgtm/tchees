@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tchees</title><meta name="theme-color" content="#262421"><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1020;color:#F5F5F5;font:16px system-ui,sans-serif}
+header{padding:14px;font:700 22px Georgia,serif;color:#D6AE58;background:#151D32}
+main{max-width:520px;margin:auto;padding:12px}
+button,input{font:inherit;padding:10px 14px;margin:4px 2px;border-radius:10px;border:1px solid #D6AE58;background:#151D32;color:#F5F5F5}
+#board{display:grid;grid-template-columns:repeat(8,1fr);container-type:inline-size}
+#board button{margin:0;padding:0;border:0;border-radius:0;aspect-ratio:1;font:9.5cqw/1 'Segoe UI Symbol',serif;background:#e8dcc0;min-width:0}
+#board button.d{background:#8a6f4d}#board button.h{box-shadow:inset 0 0 0 99px #D6AE5888}
+#board button.m{box-shadow:inset 0 0 0 4px #27AE60}#board button.k{background:#E74C3C}
+.w{color:#fff;text-shadow:0 0 3px #000,0 0 2px #000}.b{color:#111}
+#log{max-height:100px;overflow:auto;background:#151D32;padding:8px;border-radius:10px}
+[hidden]{display:none!important}
+#board button{position:relative}.cd{position:absolute;font:700 2.6cqw/1 system-ui,sans-serif;color:#333;text-shadow:none;pointer-events:none}.cr{top:3%;left:5%}.cf{bottom:3%;right:6%}
+
+body{background:#302e2b;color:#f2f1ee;font-family:'Golos Text',system-ui,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#262421;font:700 30px 'Golos Text',system-ui,sans-serif;color:#fff}
+header b{color:#81b64c;font-size:36px}header a{margin-left:auto;font-size:16px}
+button,input{border:0;border-radius:10px;background:#45423e;color:#fff;box-shadow:0 4px 0 #24221f}
+#lobby input{box-sizing:border-box;width:100%;margin:8px 0}
+#lobby button{display:block;width:100%;margin:12px 0;padding:14px;font-weight:700;font-size:20px}
+#quick,#create,#enter{background:linear-gradient(#81b64c,#5d9948);box-shadow:0 5px 0 #45753c}
+#board{border-radius:8px;overflow:hidden}
+#board button{box-shadow:none;background:#ebecd0}#board button.d{background:#739552}
+#board button.h{box-shadow:inset 0 0 0 99px #f2c94c88}#board button.m{box-shadow:inset 0 0 0 4px #1d5c3a}#board button.k{background:#d9534f}
+#log{background:#262421}
+</style></head><body><header><b>♟︎</b>Tchees<a href="./" style="color:#fff;text-decoration:none">← Меню</a></header><main>
+<p id="status">Выберите, как играть</p>
+<div id="lobby"><input id="nick" maxlength="16" placeholder="Ваш ник"><br><button id="quick">Случайный соперник</button><button id="create">Пригласить друга</button><br><input id="code" inputmode="numeric" maxlength="6" placeholder="Код друга"><button id="enter">Войти по коду</button></div>
+<section id="game" hidden><div id="room"></div><div id="top"></div><div id="board"></div><div id="bottom"></div>
+<button id="draw">Ничья</button><button id="resign">Сдаться</button><button id="rematch">Реванш</button><button id="flip">Перевернуть</button><button id="copy">Копировать ссылку</button>
+<p id="history"></p><div id="log"></div><input id="msg" maxlength="200" placeholder="Сообщение, затем Enter"></section></main>
+<script src="https://shahmaty-online.onrender.com/socket.io/socket.io.js" onerror="document.getElementById('status').textContent='Сервер просыпается. Подождите минуту и откройте снова'"></script><script src="online.js"></script></body></html>

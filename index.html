@@ -70,6 +70,7 @@ button.big:active{box-shadow:0 1px 0 #45753c}
 #stb{background:#45423e;box-shadow:0 5px 0 #24221f;font-size:17px;padding:10px}
 .c>*,#pr button{border:0;border-radius:10px;box-shadow:0 4px 0 #24221f}
 h1,#tm{color:#fff}
+.cd{position:absolute;font:700 2.6cqw/1 system-ui,sans-serif;color:#333;text-shadow:none;pointer-events:none}.cr{top:3%;left:5%}.cf{bottom:3%;right:6%}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#262421">
 </head><body><header id="top"><b>♟︎</b>Tchees</header>
 <main id="menu">
@@ -81,7 +82,7 @@ h1,#tm{color:#fff}
 <div id="pv" aria-hidden="true"></div>
 <h1>Играй в шахматы против умного бота</h1>
 <button class="big" id="go">Играть</button>
-<a class="big" style="display:block;box-sizing:border-box;margin:14px 0;padding:14px;border-radius:12px;background:#45423e;color:#fff;font-weight:700;font-size:20px;text-decoration:none" href="https://shahmaty-online.onrender.com">Играть с другом</a>
+<a class="big" style="display:block;box-sizing:border-box;margin:14px 0;padding:14px;border-radius:12px;background:#45423e;color:#fff;font-weight:700;font-size:20px;text-decoration:none" href="online.html">Играть с другом</a>
 <button class="big" id="co" hidden>Продолжить партию</button>
 <div id="score"></div></main>
 <main id="game" hidden>
@@ -313,6 +314,7 @@ function draw(){
   if(p===6*side&&check())cl+=' k';
   c.className=cl;
   if(p){const x=document.createElement('span');x.className=p>0?'w':'b';x.textContent=G[Math.abs(p)];c.append(x)}
+  for(const [on,cls,t] of [[i%8===0,'cr',8-(s>>4)],[i>=56,'cf','abcdefgh'[s&7]]])if(on){const x=document.createElement('i');x.className='cd '+cls;x.textContent=t;c.append(x)}
   c.setAttribute('aria-label','abcdefgh'[s&7]+(8-(s>>4)));
   c.onclick=()=>click(s);bd.append(c);
  }
