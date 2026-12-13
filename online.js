@@ -32,6 +32,12 @@ function render() {
     state.drawBy && state.drawBy !== me ? 'Соперник предлагает ничью' : state.turn === me ? 'Ваш ход' : 'Ход соперника');
   $('history').textContent = state.history.map((m, i) => (i % 2 ? '' : i / 2 + 1 + '. ') + m).join(' ');
   clocks();
+  if (state.result && state.full) {
+    const key = room + state.history.join(), foe = state.players[me === 'w' ? 'b' : 'w']?.name || 'Соперник';
+    let games = []; try { games = JSON.parse(localStorage.games) || []; } catch {}
+    const res = /Ничья|Пат/.test(state.result) ? 'd' : state.result.includes(me === 'w' ? 'белые' : 'чёрные') ? 'w' : 'l';
+    if (!games.some(g => g.key === key)) localStorage.games = JSON.stringify([{ key, t: Date.now(), who: foe, res }, ...games].slice(0, 20));
+  }
 }
 function clocks() {
   for (const [id, c] of [['bottom', bottom()], ['top', bottom() === 'w' ? 'b' : 'w']]) {
