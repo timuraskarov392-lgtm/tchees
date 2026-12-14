@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tchees: владелец</title>
+<style>body{margin:0;padding:16px;background:#302e2b;color:#fff;font:16px system-ui;max-width:480px;margin:auto}input,select,button{box-sizing:border-box;width:100%;margin:8px 0;padding:13px;border:0;border-radius:10px;font:inherit;background:#45423e;color:#fff}button{background:#81b64c;font-weight:700}</style></head><body>
+<h2>👑 Панель владельца</h2>
+<input id="key" type="password" placeholder="Пароль владельца">
+<select id="id"><option value="">Выберите игрока</option></select>
+<input id="coins" type="number" placeholder="Сколько Tcoins (например 500)">
+<select id="board"><option value="0">Без доски</option></select>
+<button id="give">Выдать</button><p id="msg">Подключаемся… это может занять минуту</p>
+<script src="https://shahmaty-online.onrender.com/socket.io/socket.io.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+['Дерево','Синяя','Фиолетовая','Золотая','Красная','Розовая','Океан','Мрамор','Ночная'].forEach((n, i) => $('board').append(new Option(n, i + 1)));
+const socket = io('https://shahmaty-online.onrender.com', { auth: { token: crypto.randomUUID(), profile: localStorage.profile, name: localStorage.nick, av: localStorage.av } });
+const list = () => socket.emit('players', all => { const cur = $('id').value; $('id').replaceChildren(new Option('Выберите игрока', ''), ...all.map(p => new Option(`${p.name} · ID ${p.id}`, p.id))); $('id').value = cur; });
+socket.on('connect', () => { $('msg').textContent = 'Готово'; list(); });
+socket.on('profile', p => (localStorage.profile = p));
+setInterval(list, 10000);
+$('give').onclick = () => socket.emit('admin', { key: $('key').value, id: $('id').value, coins: $('coins').value, board: $('board').value }, t => ($('msg').textContent = t));
+</script></body></html>

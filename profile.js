@@ -11,7 +11,7 @@
   let view = '';
   const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   function draw() {
-    const s = get(), n = net(), w = n.w || 0; let coins = w * 50 + s.bw * 10 + (s.pz || []).length * 5 + (s.bonus || 0) - s.spent;
+    const s = get(), n = net(), w = n.w || 0; let coins = w * 50 + s.bw * 10 + (s.pz || []).length * 5 + (s.bonus || 0) + (n.g || 0) - s.spent;
     if (coins < 0) { s.spent += coins; coins = 0; localStorage.tp = JSON.stringify(s); }
     const [, light, dark] = T[s.use] || T[0];
     style.textContent = `#bd button,#pv i,#board button,#pz button{background:${light}}#bd button.d,#pv i.d,#board button.d,#pz button.d{background:${dark}}#bd button.k,#board button.k{background:#d9534f}
@@ -28,7 +28,7 @@
     if (view === 'shop') {
       box.append(el('h2', '', 'Магазин досок'), el('div', 'coin', `🪙 ${coins} Tcoins`), el('p', '', 'Победа над ботом даёт 10 Tcoins, над другом 50.'));
       T.forEach(([title, l, d, price], i) => {
-        const have = s.own.includes(i), b = el('button', 'item' + (s.use === i ? ' on' : '')), sw = el('i', '');
+        const have = s.own.includes(i) || !!((n.o || 0) & (1 << i)), b = el('button', 'item' + (s.use === i ? ' on' : '')), sw = el('i', '');
         sw.style.background = `conic-gradient(${d} 25%,${l} 0 50%,${d} 0 75%,${l} 0)`;
         b.append(sw, el('span', '', title), el('em', '', s.use === i ? '✓ Выбрана' : have ? 'Выбрать' : coins < price ? `🔒 ${price} Tcoins` : `${price} Tcoins`));
         b.onclick = () => { if (!have && coins < price) { b.lastChild.textContent = `Не хватает ${price - coins} Tcoins`; return; } if (!have) { s.own.push(i); s.spent += price; } s.use = i; save(s); };
