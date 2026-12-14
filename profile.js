@@ -11,7 +11,8 @@
   let view = '';
   const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   function draw() {
-    const s = get(), n = net(), w = n.w || 0, coins = w * 50 + s.bw * 10 + (s.pz || []).length * 5 - s.spent;
+    const s = get(), n = net(), w = n.w || 0; let coins = w * 50 + s.bw * 10 + (s.pz || []).length * 5 + (s.bonus || 0) - s.spent;
+    if (coins < 0) { s.spent += coins; coins = 0; localStorage.tp = JSON.stringify(s); }
     const [, light, dark] = T[s.use] || T[0];
     style.textContent = `#bd button,#pv i,#board button,#pz button{background:${light}}#bd button.d,#pv i.d,#board button.d,#pz button.d{background:${dark}}#bd button.k,#board button.k{background:#d9534f}
     #pf{box-sizing:border-box;max-width:520px;margin:10px auto;padding:14px;background:#45423e;color:#fff;border-radius:14px;font:15px system-ui;text-align:center}
@@ -53,6 +54,6 @@
       box.append(el('p', '', 'Выберите аватарку'), grid);
     }
   }
-  window.TP = { draw, puzzle: n => { const s = get(); s.pz = [...new Set([...(s.pz || []), n])]; save(s); }, view: v => { view = v; document.body.dataset.v = v; draw(); scrollTo(0, 0); }, bot: r => { const s = get(); s[r]++; save(s); } };
+  window.TP = { draw, claimed: () => get().day === new Date().toDateString(), bonus: () => { const s = get(); if (s.day === new Date().toDateString()) return; s.day = new Date().toDateString(); s.bonus = (s.bonus || 0) + 20; save(s); }, puzzle: n => { const s = get(); s.pz = [...new Set([...(s.pz || []), n])]; save(s); }, view: v => { view = v; document.body.dataset.v = v; draw(); scrollTo(0, 0); }, bot: r => { const s = get(); s[r]++; save(s); } };
   draw();
 })();
