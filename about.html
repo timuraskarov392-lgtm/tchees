@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tchees: скачать шахматы</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#262421">
+<style>
+body{margin:0;background:#302e2b;color:#f2f1ee;font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:520px;margin:auto;padding:24px 16px}
+h1{font-size:44px;margin:0}h1 b{color:#81b64c}
+.btn{display:block;box-sizing:border-box;width:100%;margin:14px 0;padding:15px;border:0;border-radius:12px;background:#81b64c;color:#fff;font:700 19px system-ui;text-decoration:none;box-shadow:0 5px 0 #45753c}
+.alt{background:#45423e;box-shadow:0 5px 0 #24221f}
+section{background:#262421;border-radius:14px;padding:4px 18px;margin:20px 0;text-align:left}
+h2{color:#81b64c;font-size:20px}[hidden]{display:none}
+</style></head><body><main>
+<h1><b>♟︎</b> Tchees</h1>
+<p>Шахматы против бота и с друзьями. Бесплатно.</p>
+<a class="btn" href="./">Играть сейчас</a>
+<button class="btn alt" id="install" hidden>Установить на телефон</button>
+<a class="btn alt" href="tchees.apk" download>Скачать APK для Android</a>
+<section><h2>Что есть в игре</h2><ul>
+<li>Бот с четырьмя уровнями сложности</li>
+<li>Игра с другом по коду из 6 цифр и со случайным соперником</li>
+<li>Рейтинг и статистика побед</li>
+<li>Tcoins за победы и новые цвета досок</li>
+</ul></section>
+<section><h2>Как установить</h2>
+<p><b>Android:</b> нажмите «Установить на телефон», а если такой кнопки нет, в Chrome откройте ⋮ → «Добавить на главный экран».</p>
+<p><b>iPhone:</b> в Safari нажмите «Поделиться» → «На экран Домой».</p>
+<p><b>APK:</b> откройте скачанный файл и разрешите установку из этого источника.</p>
+</section>
+</main>
+<script>
+let ask;const b=document.getElementById('install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});
+b.onclick=()=>{ask.prompt();b.hidden=true};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script><script src="theme.js?v=1"></script></body></html>
