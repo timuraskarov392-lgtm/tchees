@@ -18,7 +18,7 @@
     if (note) box.append(el('p', '', note));
     if (invite) box.append(row(`${invite.name} зовёт играть`, ['Принять', () => (location.href = 'online.html#' + invite.room)], ['Нет', () => { invite = null; draw(); }]));
     for (const a of asks) box.append(row(`Заявка: ${a.name}`, ['Добавить', () => { socket.emit('friend-accept', a.id); save(a.id, a.name); asks = asks.filter(x => x !== a); draw(); }], ['Нет', () => { asks = asks.filter(x => x !== a); draw(); }]));
-    for (const f of get()) box.append(row((p => `${p ? '🟢' : '⚪'} ${['♞', '🦁', '🐯', '🐺', '🦊', '🐼', '🐸', '🦅', '🐲', '👑'][p?.av || 0]} ${p?.name || f.name}${p ? ' · ⭐ ' + p.r : ''}`)(online.find(p => p.id === f.id)), ['Позвать', () => socket?.emit('invite', f.id, room => { if (room) location.href = 'online.html#' + room; else { note = 'Друг сейчас не в сети'; draw(); } })]));
+    for (const f of get()) box.append(row((p => `${p ? '🟢' : '⚪'} ${['♞', '🦁', '🐯', '🐺', '🦊', '🐼', '🐸', '🦅', '🐲', '👑'][p?.av || 0]} ${p?.name || f.name}${p ? ' · ⭐ ' + p.r : ''}`)(online.find(p => p.id === f.id)), ['💬', () => window.Chat?.open(f.id, f.name)], ['Позвать', () => socket?.emit('invite', f.id, room => { if (room) location.href = 'online.html#' + room; else { note = 'Друг сейчас не в сети'; draw(); } })]));
     const add = row('', ['Отправить заявку', () => { socket?.emit('friend-request', input.value.trim(), ok => { note = ok ? 'Заявка отправлена' : 'Игрок не в сети или ID неверный'; draw(); }); }]);
     add.firstChild.replaceWith(input); box.append(add);
   }
