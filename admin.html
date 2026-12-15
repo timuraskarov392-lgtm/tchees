@@ -16,4 +16,4 @@ socket.on('connect', () => { $('msg').textContent = 'Готово'; list(); });
 socket.on('profile', p => (localStorage.profile = p));
 setInterval(list, 10000);
 $('give').onclick = () => socket.emit('admin', { key: $('key').value, id: $('id').value, coins: $('coins').value, board: $('board').value }, t => ($('msg').textContent = t));
-</script></body></html>
+</script><script src="theme.js?v=1"></script></body></html>
