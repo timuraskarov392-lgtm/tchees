@@ -45,5 +45,5 @@
       sel.onchange = show; show();
     });
   }
-  window.Ranks = { board, idx };
+  window.Ranks = { board, idx, card };
 })();
