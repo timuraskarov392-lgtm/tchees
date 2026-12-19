@@ -45,7 +45,7 @@
     add.firstChild.replaceWith(input); box.append(add);
   }
   const ping = () => socket?.connected && socket.emit('presence', get().map(f => f.id), list => { online = list; if (document.activeElement !== input) draw(); });
-  const script = el('script'); script.src = S + '/socket.io/socket.io.js';
+  const connect = tries => { const script = el('script'); script.src = S + '/socket.io/socket.io.js';
   script.onload = () => {
     let token = sessionStorage.token || (sessionStorage.token = Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'));
     socket = window.FS = io(S, { auth: cb => cb({ token, profile: localStorage.profile, name: localStorage.nick, av: localStorage.av }) });
@@ -56,6 +56,9 @@
     socket.on('friend-removed', x => unfriend(x.id));
     socket.on('invite', i => { invite = i; draw(); });
   };
-  script.onerror = () => { note = 'Нет связи с сервером'; draw(); };
-  document.body.append(script); setInterval(ping, 8000); draw();
+  script.onerror = () => { script.remove(); if (tries < 12) { note = 'Сервер просыпается, подождите… (' + (tries + 1) + '/12)'; draw(); setTimeout(() => connect(tries + 1), 6000); } else { note = 'Нет связи с сервером. Проверьте интернет и откройте приложение ещё раз'; draw(); } };
+  document.body.append(script); };
+  fetch(S + '/', { mode: 'no-cors' }).catch(() => {});
+  connect(0);
+  setInterval(ping, 8000); draw();
 })();
