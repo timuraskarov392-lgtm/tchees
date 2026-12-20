@@ -4,6 +4,7 @@ const socket = io('https://shahmaty-online.onrender.com', { auth: cb => cb({ tok
 socket.on('profile', p => { localStorage.profile = p; window.TP?.draw(); });
 const G = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
 let me = 'w', room = location.hash.slice(1), state, sel = null, flip = false, received = 0;
+socket.on('banned', () => { socket.io.opts.reconnection = false; document.body.innerHTML = '<p style="padding:32px;color:#fff;font:18px system-ui">🚫 Ваш аккаунт заблокирован владельцем игры.</p>'; });
 socket.on('connect', () => room && socket.emit('join', room));
 socket.on('disconnect', () => ($('status').textContent = 'Связь потеряна, переподключаемся…'));
 socket.on('joined', d => { room = d.room; me = d.color; location.hash = room; $('room').textContent = 'Код комнаты: ' + room; $('lobby').hidden = true; $('game').hidden = false; });

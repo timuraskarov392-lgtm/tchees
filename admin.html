@@ -5,15 +5,28 @@
 <select id="id"><option value="">Выберите игрока</option></select>
 <input id="coins" type="number" placeholder="Сколько Tcoins (например 500)">
 <select id="board"><option value="0">Без доски</option></select>
-<button id="give">Выдать</button><p id="msg">Подключаемся… это может занять минуту</p>
+<button id="give">Выдать</button><hr><h3>🚫 Блокировка</h3>
+<select id="bid"><option value="">Выберите игрока</option></select>
+<input id="reason" placeholder="Причина (необязательно)">
+<label style="display:flex;gap:10px;align-items:center;margin:8px 0"><input id="byip" type="checkbox" style="width:22px;height:22px;margin:0"> Заблокировать и по IP</label>
+<button id="ban" style="background:#c0453f">Заблокировать</button>
+<button id="bans" style="background:#3b3933">Показать заблокированных</button><div id="banlist"></div>
+<p id="msg">Подключаемся… это может занять минуту</p>
 <script src="https://shahmaty-online.onrender.com/socket.io/socket.io.js"></script>
 <script>
 const $ = i => document.getElementById(i);
 ['Дерево','Синяя','Фиолетовая','Золотая','Красная','Розовая','Океан','Мрамор','Ночная'].forEach((n, i) => $('board').append(new Option(n, i + 1)));
 const socket = io('https://shahmaty-online.onrender.com', { auth: { token: crypto.randomUUID(), profile: localStorage.profile, name: localStorage.nick, av: localStorage.av } });
-const list = () => socket.emit('players', all => { const cur = $('id').value; $('id').replaceChildren(new Option('Выберите игрока', ''), ...all.map(p => new Option(`${p.name} · ID ${p.id}`, p.id))); $('id').value = cur; });
+const list = () => socket.emit('players', all => { const bc = $('bid').value; $('bid').replaceChildren(new Option('Выберите игрока', ''), ...all.map(p => new Option(`${p.name} · ID ${p.id}`, p.id))); $('bid').value = bc; const cur = $('id').value; $('id').replaceChildren(new Option('Выберите игрока', ''), ...all.map(p => new Option(`${p.name} · ID ${p.id}`, p.id))); $('id').value = cur; });
 socket.on('connect', () => { $('msg').textContent = 'Готово'; list(); });
 socket.on('profile', p => (localStorage.profile = p));
 setInterval(list, 10000);
+const say = t => ($('msg').textContent = t);
+const showBans = () => socket.emit('admin:bans', { key: $('key').value }, r => {
+  if (r.error) return say(r.error);
+  $('banlist').replaceChildren(...(r.list.length ? r.list.map(b => { const row = document.createElement('div'), un = document.createElement('button'); row.style.cssText = 'display:flex;gap:8px;align-items:center;margin:6px 0'; row.append(Object.assign(document.createElement('span'), { textContent: `${b.name || 'ID ' + b.id}${b.ip ? ' · IP' : ''}${b.reason ? ' · ' + b.reason : ''}`, style: 'flex:1' })); un.textContent = 'Снять'; un.style.width = 'auto'; un.onclick = () => socket.emit('admin:unban', { key: $('key').value, id: b.id }, t => { say(t); showBans(); }); row.append(un); return row; }) : [Object.assign(document.createElement('p'), { textContent: 'Заблокированных нет' })]));
+});
+$('ban').onclick = () => socket.emit('admin:ban', { key: $('key').value, id: $('bid').value, reason: $('reason').value, byIp: $('byip').checked }, t => { say(t); showBans(); });
+$('bans').onclick = showBans;
 $('give').onclick = () => socket.emit('admin', { key: $('key').value, id: $('id').value, coins: $('coins').value, board: $('board').value }, t => ($('msg').textContent = t));
 </script><script src="theme.js?v=1"></script></body></html>

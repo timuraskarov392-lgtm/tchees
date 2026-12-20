@@ -53,6 +53,7 @@
     socket.on('profile', p => { localStorage.profile = p; window.TP?.draw(); draw(); });
     socket.on('friend-request', a => { asks = [...asks.filter(x => x.id !== a.id), a]; draw(); });
     socket.on('friend-added', f => save(f.id, f.name));
+    socket.on('banned', () => { socket.io.opts.reconnection = false; document.body.innerHTML = '<p style="padding:32px;color:#fff;font:18px system-ui">🚫 Ваш аккаунт заблокирован владельцем игры.</p>'; });
     socket.on('friend-removed', x => unfriend(x.id));
     socket.on('invite', i => { invite = i; draw(); });
   };
